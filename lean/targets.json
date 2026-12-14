@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120135-B384-CooperRowlandWeightTwoSingletonClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f75d47b129d64a719ba97adfa8aae4b23021e214c71eda9b07b796af1541ed21",
+      "source": {
+        "revision": "c65c37d2d27a6843f13688ecd54ff0efbe6b7072",
+        "path": "README.md",
+        "sha256": "39896ddc00875fd404626f06413780e12c58d0014f3a985b6a40995fa86a1569",
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 5, Enumeration, printed and PDF page 21, the unnumbered conjecture on non-root singleton classes of weight two.",
+        "prior_credit": "Cooper and Rowland proposed the conjecture and established the minimality criterion and the graph classification used to formulate it."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $F_2=\\langle a,b\\rangle$ be the free group on two generators. For every integer $n\\ge 5$, prove that the number of non-root automorphic conjugacy classes in $F_2$ whose minimal words have length $n$ and weight $2$, and whose graph $\\Gamma(W)$ has exactly one vertex, is\n$$\\begin{cases} n-2 & \\text{if } n\\equiv 0\\pmod 2,\\\\ n-3 & \\text{if } n\\equiv 1\\pmod 2. \\end{cases}$$",
+          "title": "Cooper–Rowland’s conjecture on non-root weight-two singleton classes in the rank-two free group",
+          "value": "The conjecture gives an exact count, depending on the parity of the minimal length, for the weight-two automorphism orbits with a single vertex after identifying minimal words by inner automorphisms and signed basis permutations."
+        },
+        "zh": {
+          "statement": "设 $F_2=\\langle a,b\\rangle$ 是二生成元自由群。证明对每个整数 $n\\ge 5$，在 $F_2$ 中，极小词的长度为 $n$、权重为 $2$，且图 $\\Gamma(W)$ 恰有一个顶点的非根自同构共轭类的数目为\n$$\\begin{cases} n-2 & \\text{若 } n\\equiv 0\\pmod 2,\\\\ n-3 & \\text{若 } n\\equiv 1\\pmod 2. \\end{cases}$$",
+          "title": "Cooper–Rowland 关于二生成元自由群中权重为二的非根单顶点类的猜想",
+          "value": "这个猜想按极小词长的奇偶性精确计数。计数对象是权重为二的非根自同构轨道，其中极小词在内自同构和带符号基置换作用下形成一个等价类。"
+        }
+      }
+    }
+  }
 }
