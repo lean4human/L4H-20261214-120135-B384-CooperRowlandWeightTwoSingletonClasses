@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为五时取奇支给出二，n 为六时取偶支给出四。n 小于五时没有计数义务。",
+      "clause": "statement-and-cardinality",
+      "conclusion": "两边是精确等式，余数零时等于 n 减二，余数一时等于 n 减三。该下界保证两项自然数减法均与原式整数减法相符。",
+      "definitions": "Nat.card 统计入选轨道集合的子类型。自然数模二的余数取零或一，对应原式的偶数和奇数分支。",
+      "dependencies": "模二余数的范围、自然数减法及 counted-family-and-non-root-condition 所核实的计数族有限性。",
+      "hypotheses": "外层仅施加 5 ≤ n，非根、权重二、极小长度 n 及一顶点条件定义在被数的族内。",
+      "nonvacuity": "两个分支各有允许的 n。附录 A 的首两个允许长度分别有两个和四个入选类。",
+      "quantifiers": "论文对每个整数 n 至少为五断言计数等式。Lean 的全称自然数及蕴含前件覆盖完全相同的 n。",
+      "scope_and_credit": "README 第 5–6 行和 Target.lean 第 64–67 行逐字匹配。对应 Cooper 与 Rowland 的 arXiv:1307.8216v2 第 5 节第 21 页权重二无编号猜想。https://arxiv.org/pdf/1307.8216v2#page=21",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单位元由空列表表示，轨道极小长度为零。每个非空轨道的表示长度在自然数中有最小值。",
+      "clause": "automorphism-orbits-and-minima",
+      "conclusion": "若列表达到轨道下界，内部相邻逆元可消去的情形会给出同元素的更短列表，首尾互逆的情形也会经共轭给出同轨道更短列表，故极小见证是循环既约词。反过来，一个达到轨道极小既约长度的既约列表短于或等长于每个同轨道列表，因为任一列表的既约化只会缩短。",
+      "definitions": "FreeGroup (Fin 2) 的 0 和 1 分别对应基 a 和 b，布尔值表示正负号。按序乘以字母所表示的生成元或其逆给出求值。词长在论文中是该元素唯一既约词的长度。",
+      "dependencies": "自由群既约词正规形、相邻逆元消去和内共轭属于全自同构群。",
+      "hypotheses": "被比较列表的求值须属同一自同构轨道。每个群元素都有带符号列表表示，并有达到其既约长度的列表。",
+      "nonvacuity": "恒等自同构给出代表自身的轨道成员，词表示的满射性保证对每个轨道元素都有可比较的列表。",
+      "quantifiers": "群元素属于轨道，当且仅当存在一个全群乘法自同构将所选元素送到它。极小性对所有求值落在该轨道的带符号列表比较长度。",
+      "scope_and_credit": "README 第 14 行与 Target.lean 第 3–18 行逐字匹配。对应 arXiv:1307.8216v2 第 1 节第 1–3 页的全自同构轨道、极小性和循环既约化。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 至少为五且权重为二，两数分别为二和至少三的 n 减二，少数生成元唯一。对换基后权重仍为二。",
+      "clause": "weight-of-a-minimal-word",
+      "conclusion": "由连接极小词的保长变换，权重是该轨道的极小词共有的属性。目标用一个极小见证的权重等于二恰能选中论文规定的轨道。",
+      "definitions": "两个过滤器分别统计生成元索引 0 和 1，不区分正负号。取两数中较小的一项，就是论文的 min((a)w, (b)w)。",
+      "dependencies": "论文第 2 页给出连接极小词的 Whitehead 序列，第 20 页给出权重不变性。Lean 的过滤器对基索引做相等检查。",
+      "hypotheses": "列表是轨道极小词。论文第 20 页说明保长单字母自同构保留未改动生成元的计数，由总长不变得到另一计数也不变。内共轭在循环既约代表上只涉及循环移位，带符号置换至多交换这两个计数。",
+      "nonvacuity": "附录 A 第 23 页类 5.2 的极小代表有三个 a 类和两个 b 类字母，故权重为二。",
+      "quantifiers": "对每个词列表可以计算两个计数。入选族要求存在一个权重为二的极小代表，论文的权重不变性把该值传至同轨道的每个极小代表。",
+      "scope_and_credit": "README 第 14 行的权重两句与 Target.lean 第 20–21 行逐字匹配。极小性和权重恰为二的联用见第 60 行。对应 arXiv:1307.8216v2 第 5 节第 20 页。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=20 https://arxiv.org/pdf/1307.8216v2#page=23",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度零或一的二字母计数由前置分支设为零。长度二的两个循环起点均纳入。计数族最小长度至少为五，整轨道中没有更短的代表。",
+      "clause": "cyclic-counts-and-root-words",
+      "conclusion": "两个混合计数先转为整数并相减，再对差取自然数绝对值。Lean 要求它分别等于 aa 和 bb 的计数，与论文的三项等式及循环既约条件一致。",
+      "definitions": "zip 原表与左移一位的表，列出含首尾闭合的一切相邻对。逆字母保留索引并反号。子词 xy 的逆词是 y 的逆接 x 的逆。过滤器逐位置统计 xy 或其逆词，保留重叠出现。",
+      "dependencies": "论文第 3–4 页的循环子词计数和第 4 页的根词定义。定理 1.6 还表明满足根词等式的循环既约词达到极小长度。",
+      "hypotheses": "循环相邻对不能互为逆字母。对于长度至少二的词，循环位置各计一次。论文根词等式使用 ab 与 a 乘 b 的逆，后一项的反号落在 b 上。",
+      "nonvacuity": "aabb 的循环混合计数是 1 和 0，同字母计数均为 1，且相邻处无逆元，所以确为论文给出的根词实例。",
+      "quantifiers": "循环既约谓词检查每一对循环相邻位置。对指定的二字母词逐位置计数。整类无根词的量词在 counted-family-and-non-root-condition 的第 61 行落实。",
+      "scope_and_credit": "README 第 18–20 行和 Target.lean 第 23–45 行逐字匹配。第 20 行对根类的补定义亦由第 61 行覆盖。本文第 4 页把早期等价定义归于 Cooper 与 Rowland 的合著。https://arxiv.org/pdf/1307.8216v2#page=4 https://arxiv.org/pdf/1307.8216v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "w 自身用恒等排列、不反号及单位共轭元作见证。顶点判据兼容自环及多重边。",
+      "clause": "one-vertex",
+      "conclusion": "任意群自同构将按 g 共轭送为按 g 的自同构像共轭，故内自同构子群正规。带符号基置换形成子群，所以任意混合复合可化为一次带符号基置换后接一次内共轭，反向也属于生成子群。全称条件因此等价于所有极小词与 w 属同一顶点。",
+      "definitions": "基有两个排列，两个基元各有两种符号选择，因此得到八个带符号基置换。perm 作用于源基索引，flip 决定是否反转相应字母的符号。g 与 g 的逆实现内共轭。",
+      "dependencies": "自由群的基映射给出自同构，内自同构正规，及 automorphism-orbits-and-minima 所核实的极小词列表对应。",
+      "hypotheses": "w 是入选族的极小代表，故同轨道且与 w 等长精准选中极小列表。论文的顶点是这些极小词在由内自同构和带符号基置换生成的子群作用下的等价类。",
+      "nonvacuity": "w 的存在保证至少一个顶点，全称条件排除第二个顶点。论文第 23 页类 5.2、5.3 各列一个顶点代表。",
+      "quantifiers": "对于每个与极小见证 w 等长且求值落在同轨道的列表 v，存在一个基排列、各基元的反号选择以及一个共轭元将 w 的求值送到 v 的求值。",
+      "scope_and_credit": "README 第 16 行与 Target.lean 第 47–55 行逐字匹配。依据 arXiv:1307.8216v2 第 2 页的八种置换与第 5–6 页的顶点商及图约定。https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限性对每个自然数 n 都成立。权重二要求长度至少为四，最终公式从长度五起。论文定理 1.7 说明根词长度可被四整除，筛选仍对每个允许长度保留完整的非根条件。",
+      "clause": "counted-family-and-non-root-condition",
+      "conclusion": "每个符合原题的轨道给出一个集合元素，反向由见证读取原题的全部条件。不同极小见证产生相同轨道集合时只记一次。入选族是四字母表定长列表的某个子集在轨道映射下的像，故有限，Nat.card 给出所需基数。",
+      "definitions": "外层集合的元素为自由群元素的轨道集合。资格由极小长度、权重恰为二、全轨道排除根词及恰一顶点共同定义。每个循环既约根词都有列表表示，而通过 Lean 根谓词的列表本身循环既约。",
+      "dependencies": "轨道按集合外延相等，定长列表至多有四的 n 次方种。根类定义和定理 1.8 支持对根性质在极小代表上的一致理解。",
+      "hypotheses": "见证 w 必须同时满足极小、长度、权重及一顶点谓词。任一同轨道根词都使全称排除失败。整轨道的条件对应论文第 5 页对非根类的定义。",
+      "nonvacuity": "附录 A 的 5.2 和 5.3 是两个不同入选轨道，均有极小长度五、权重二、P3 标记与一个顶点代表。该表的 5.4 有两个代表，因顶点条件被排除。",
+      "quantifiers": "每个候选集合 W 须存在一个长度 n 的极小见证 w，其自同构轨道等于 W。对每个求值落在 W 的任意词列表 v 全称要求 v 不是根词。",
+      "scope_and_credit": "README 第 5 行的计数对象和 Target.lean 第 57–62 行逐字匹配。第 61 行亦落实 README 第 20 行的非根定义。对应 arXiv:1307.8216v2 第 5 页的类定义和第 21 页权重二猜想。https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=23",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee5cd9ebb6db180ddf5da55537e1c3b0350b3166fc487c0583b9f92b1ec85e4e",
+  "repository": "lean4human/L4H-20261214-120135-B384-CooperRowlandWeightTwoSingletonClasses",
+  "reviewer_operation": "site-review-tpJWSAZ8tmYDzyuwzdv_ecfC3Rh1noUWYcnTetYvc-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "登记修订 1，冻结提交 c65c37d2d27a6843f13688ecd54ff0efbe6b7072。README 第 1、5–6、10、14–20 行的标题、陈述、来源及定义与登记正文及预览相符。登记的中英文正式陈述及假设保留全部条件。Target.lean 与登记解码后的 Lean 文本逐字节一致，含末尾换行，SHA-256 与评审坐标一致。下列六组来源与 Lean 片段在冻结文件中各有一次连续 UTF-8 字节命中。英文登记摘要 targetRegistration.value.en 遗漏 non-root，中文摘要、双语正式陈述、README 与 Lean 的整轨道排除条件均明确包含非根限定，故登记摘要的遗漏不影响本次来源对应判定。\n\n按 arXiv:1307.8216v2（2014 年 4 月 22 日）第 5 节印刷及 PDF 第 21 页核对，原句对所有 n 至少为五计数，指定 non-root classes of size 1、极小长度 n、权重二，并列明偶数 n 减二及奇数 n 减三。第 22 页首句将这些猜想及其推广留作开放问题，对应登记的 2014 年 4 月 22 日开放记录。同页的权重三、五、四有各自的猜想段落，固定档案所述权重五及正奇权重结论也有各自的范围。附录 A 第 23–24 页按同一筛选在长度五至九分别给出二、四、四、六、六。所核材料支持这一有限范围及冻结命题的来源对应，全长度权重二公式仍作为本次登记的猜想。https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=22 https://arxiv.org/pdf/1307.8216v2#page=23 https://arxiv.org/pdf/1307.8216v2#page=24\n\n论文首页署名、登记的 authors 与原猜想引文的 origin.proposers 均为 Bobbe Cooper 和 Eric Rowland。六条登记引文依次对应第 21 页原猜想、第 22 页开放声明、第 1 页轨道与极小词、第 3–5 页根词及循环计数、第 5 页顶点定义及第 20 页权重不变性。Cooper 与 Rowland 的归功包括第 4 页定理 1.6 的极小性判据及第 2 节起的图分类。论文将 Whitehead 定理归于 Whitehead，说明其图分类细化 Khan 的工作，并将早期根词结果指向两人的合著文献 [1]。本次依据冻结材料静态核对。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=4 https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=20",
+  "source_digest": "39896ddc00875fd404626f06413780e12c58d0014f3a985b6a40995fa86a1569",
+  "target_id": "proposition"
+}
