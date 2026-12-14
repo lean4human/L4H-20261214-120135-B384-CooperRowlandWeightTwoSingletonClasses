@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f75d47b129d64a719ba97adfa8aae4b23021e214c71eda9b07b796af1541ed21",
-      "source": {
-        "revision": "c65c37d2d27a6843f13688ecd54ff0efbe6b7072",
-        "path": "README.md",
-        "sha256": "39896ddc00875fd404626f06413780e12c58d0014f3a985b6a40995fa86a1569",
-        "authors": [
-          "Bobbe Cooper",
-          "Eric Rowland"
-        ],
-        "locator": "Section 5, Enumeration, printed and PDF page 21, the unnumbered conjecture on non-root singleton classes of weight two.",
-        "prior_credit": "Cooper and Rowland proposed the conjecture and established the minimality criterion and the graph classification used to formulate it."
-      },
       "reading": {
         "en": {
           "statement": "Let $F_2=\\langle a,b\\rangle$ be the free group on two generators. For every integer $n\\ge 5$, prove that the number of non-root automorphic conjugacy classes in $F_2$ whose minimal words have length $n$ and weight $2$, and whose graph $\\Gamma(W)$ has exactly one vertex, is\n$$\\begin{cases} n-2 & \\text{if } n\\equiv 0\\pmod 2,\\\\ n-3 & \\text{if } n\\equiv 1\\pmod 2. \\end{cases}$$",
@@ -36,7 +23,44 @@
           "title": "Cooper–Rowland 关于二生成元自由群中权重为二的非根单顶点类的猜想",
           "value": "这个猜想按极小词长的奇偶性精确计数。计数对象是权重为二的非根自同构轨道，其中极小词在内自同构和带符号基置换作用下形成一个等价类。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度五是首个允许值，命中奇数分支并给出二。长度六命中偶数分支并给出四。两个减法在有效范围内均无截断。成对子词的零计数约定适用于长度小于二，相关短词无法出现在极小长度至少为五的轨道中。单顶点允许自环。",
+        "correspondence": {
+          "conclusion": "符合条件的自同构共轭类的精确基数在偶数长度等于 n 减二，在奇数长度等于 n 减三。",
+          "correspondence": "带符号列表求值到自由群。比较全轨道表示的列表长度给出既约意义下的轨道极小长度。论文的权重不变性允许选取一个极小代表。内自同构的正规性给出带符号基置换后接内共轭的顶点等价形式。定长列表的有限性使轨道集合可用自然数基数计数。",
+          "definitions": "论文第 1–3 页给出自由群、自同构轨道、极小词和循环既约代表。第 3–5 页给出循环子词计数、根词和非根类。第 2 页和第 5–6 页给出八种带符号基置换及类图的顶点商。第 20 页定义权重并证明它在同一轨道的极小词中不变。",
+          "hypotheses": "任取整数 n，唯一外层假设是 n 至少为五。被计数的轨道须有极小长度 n、权重恰为二、无根词、类图恰有一个顶点。",
+          "reviewer": "site-review-tpJWSAZ8tmYDzyuwzdv_ecfC3Rh1noUWYcnTetYvc-8",
+          "scope": "评审范围为同一冻结修订的权重二来源对应。论文第 22 页将这些猜想留作开放问题，支持所引版本日期的开放记录。冻结 Lean 文件使用 Mathlib 定义闭合命题。附录有限枚举的范围是极小长度至九。https://arxiv.org/pdf/1307.8216v2#page=22 早期业务稿记载查重请求遇到 DNS 失败。前次发布评审另核对了 2026 年 12 月 14 日关键词 Cooper Rowland 和 automorphic conjugacy 的两条 HTTP 200 空结果，以及权重三和权重五的两个异范围冻结题。查重结论限于这些快照和比较对象。 https://arxiv.org/pdf/1307.8216v2#page=23",
+          "source_statement": "Bobbe Cooper 与 Eric Rowland，《Classification of automorphic conjugacy classes in the free group on two generators》，arXiv:1307.8216v2，2014 年 4 月 22 日。原猜想为第 5 节 Enumeration 印刷及 PDF 第 21 页权重二的无编号 Conjecture。冻结 README 第 5–6 行重述命题，第 10 行标明出处。https://arxiv.org/pdf/1307.8216v2#page=21"
+        },
+        "dependencies": "核对依据是 arXiv v2、冻结 README.md、Target.lean、注册及评审回读，以及前次来源评审。数学对应使用自由群既约词正规形、内自同构的正规性、论文第 20 页权重不变性及定长词的有限性。这些依赖用于静态来源对应论证。",
+        "domains": "元素属于具有固定二元基的自由群，每个元素都有四字母表上的有限词代表。极小词长、权重、循环计数及轨道数均为自然数。至少为五的整数与满足同一下界的自然数一一对应。",
+        "evidence": {
+          "audit_sha256": "cf45e32339eb2ebd8ac389a91f141d71eae68f628cb7a1cd952ecda251fa8e31",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee5cd9ebb6db180ddf5da55537e1c3b0350b3166fc487c0583b9f92b1ec85e4e"
+        },
+        "nonvacuity": "论文附录 A 第 23 页的 5.2、5.3 各有一个顶点代表并标记 P3。两类代表各含三个 a 类字母和两个 b 类字母，且均为非根类。https://arxiv.org/pdf/1307.8216v2#page=23",
+        "preparer": "site-publication-c65c37d2d27a6843f13688ecd54ff0efbe6b7072",
+        "reviewer": "site-review-tpJWSAZ8tmYDzyuwzdv_ecfC3Rh1noUWYcnTetYvc-8",
+        "source_sha256": "39896ddc00875fd404626f06413780e12c58d0014f3a985b6a40995fa86a1569",
+        "target_digest": "f75d47b129d64a719ba97adfa8aae4b23021e214c71eda9b07b796af1541ed21"
+      },
+      "source": {
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 5, Enumeration, printed and PDF page 21, the unnumbered conjecture on non-root singleton classes of weight two.",
+        "path": "README.md",
+        "prior_credit": "Cooper and Rowland proposed the conjecture and established the minimality criterion and the graph classification used to formulate it.",
+        "revision": "c65c37d2d27a6843f13688ecd54ff0efbe6b7072",
+        "sha256": "39896ddc00875fd404626f06413780e12c58d0014f3a985b6a40995fa86a1569"
+      },
+      "state": "ready",
+      "target_digest": "f75d47b129d64a719ba97adfa8aae4b23021e214c71eda9b07b796af1541ed21"
     }
   }
 }
